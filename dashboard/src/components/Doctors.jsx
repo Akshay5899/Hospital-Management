@@ -32,7 +32,7 @@ const Doctors = () => {
         {doctors && doctors.length > 0 ? (
           doctors.map((element) => {
             return (
-              <div className="card">
+              <div className="card" key={element._id}>
                 <img
                   src={element.docAvatar && element.docAvatar.url}
                   alt="doctor avatar"
@@ -46,13 +46,7 @@ const Doctors = () => {
                     Phone: <span>{element.phone}</span>
                   </p>
                   <p>
-                    DOB: <span>{element.dob.substring(0, 10)}</span>
-                  </p>
-                  <p>
                     Department: <span>{element.doctorDepartment}</span>
-                  </p>
-                  <p>
-                    NIC: <span>{element.nic}</span>
                   </p>
                   <p>
                     Gender: <span>{element.gender}</span>

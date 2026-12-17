@@ -8,6 +8,7 @@ import { AiFillCloseCircle } from "react-icons/ai";
 
 const Dashboard = () => {
   const [appointments, setAppointments] = useState([]);
+  const [doctorCount, setDoctorCount] = useState(0);
 
   useEffect(() => {
     const fetchAppointments = async () => {
@@ -21,7 +22,19 @@ const Dashboard = () => {
         setAppointments([]);
       }
     };
+    const fetchDoctors = async () => {
+      try {
+        const { data } = await axios.get(
+          `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/v1/user/doctors`,
+          { withCredentials: true }
+        );
+        setDoctorCount(data.doctors?.length || 0);
+      } catch (error) {
+        setDoctorCount(0);
+      }
+    };
     fetchAppointments();
+    fetchDoctors();
   }, []);
 
   const handleUpdateStatus = async (appointmentId, status) => {
@@ -64,19 +77,18 @@ const Dashboard = () => {
                 </h5>
               </div>
               <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                Facilis, nam molestias. Eaque molestiae ipsam commodi neque.
-                Assumenda repellendus necessitatibus itaque.
+                Manage patient appointments, review care activity, and keep
+                hospital operations running smoothly.
               </p>
             </div>
           </div>
           <div className="secondBox">
             <p>Total Appointments</p>
-            <h3>1500</h3>
+            <h3>{appointments.length}</h3>
           </div>
           <div className="thirdBox">
             <p>Registered Doctors</p>
-            <h3>10</h3>
+            <h3>{doctorCount}</h3>
           </div>
         </div>
         <div className="banner">

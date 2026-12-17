@@ -48,8 +48,8 @@ const Login = () => {
         <h2>Sign In</h2>
         <p>Please Login To Continue</p>
         <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat culpa
-          voluptas expedita itaque ex, totam ad quod error?
+          Sign in securely to view appointments, manage your profile, and
+          communicate with ZeeCare Medical Institute.
         </p>
         <form onSubmit={handleLogin}>
           <input

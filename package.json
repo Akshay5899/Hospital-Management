@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "npx concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\" \"npm --prefix dashboard run dev\"",
+    "dev": "npx concurrently \"npm.cmd --prefix backend run dev\" \"npm.cmd --prefix frontend run dev\" \"npm.cmd --prefix dashboard run dev\"",
     "start": "npm run dev"
   }
 }

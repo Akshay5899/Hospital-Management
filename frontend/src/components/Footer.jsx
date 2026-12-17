@@ -35,6 +35,11 @@ const Footer = () => {
       day: "Saturday",
       time: "9:00 AM - 3:00 PM",
     },
+    {
+      id: 7,
+      day: "Sunday",
+      time: "Emergency Services Only",
+    },
   ];
 
   return (
@@ -68,11 +73,11 @@ const Footer = () => {
             <h4>Contact</h4>
             <div>
               <FaPhone />
-              <span>999-999-9999</span>
+              <span>+1 (416) 555-0147</span>
             </div>
             <div>
               <MdEmail />
-              <span>zeelab@gmail.com</span>
+              <span>support@zeecaremedical.com</span>
             </div>
             <div>
               <FaLocationArrow />
